@@ -1,59 +1,47 @@
-"""
-My Buildathon 2 project (Streamlit)
-TODO: change this line to your project name
-
-Run (terminal inside the project-streamlit folder):
-    streamlit run app.py
-
-This boilerplate already works: you type something, click Add, and it shows a list.
-Keep the 7-part structure, and replace the example parts with YOUR idea.
-"""
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+st.title(" BMI Calculator")
+st.write("Find out your Body Mass Index in seconds.")
+
+name = st.text_input("Your name")
+col1, col2 = st.columns(2)
+height_cm = col1.number_input("Height (cm)", min_value=100, max_value=250, value=170)
+weight_kg = col2.number_input("Weight (kg)", min_value=20, max_value=200, value=65)
 
 
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
-if "entries" not in st.session_state:
-    st.session_state.entries = []
+if st.button("Calculate my BMI"):
+    bmi = weight_kg / (height_cm / 100) ** 2
+    st.write(f"{name}, your BMI is {bmi:.1f}")
 
-
-# ---------- 3. Sidebar (optional) ----------
-with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
-
-
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
-
-
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
-
-
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
+    if bmi < 18.5:
+        category, tip = "Underweight", "Add healthy calories: nuts, milk, eggs."
+        st.warning(f"{name}, your BMI is {bmi:.1f}: {category}")
+    elif bmi < 25:
+        category, tip = "Normal", "Great! Keep up the activity and balanced food."
+        st.success(f"{name}, your BMI is {bmi:.1f}: {category}")
+        st.balloons()
+    elif bmi < 30:
+        category, tip = "Overweight", "Try a 30-minute walk every day."
+        st.warning(f"{name}, your BMI is {bmi:.1f}: {category}")
     else:
-        st.warning("Please type something first.")
+        category, tip = "Obese", "Talk to a doctor about a healthy plan."
+        st.error(f"{name}, your BMI is {bmi:.1f}: {category}")
+
+    m1, m2 = st.columns(2)
+    m1.metric("BMI", f"{bmi:.1f}")
+    m2.metric("Category", category)
+    st.info(f"Tip: {tip}")
 
 
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
-else:
-    st.info("Nothing yet. Add something above!")
+if "count" not in st.session_state:
+    st.session_state.count = 0
+if st.button("Add 1"):
+    st.session_state.count += 1
+st.write("Count:", st.session_state.count)
+
+
+
+
+
+
+
