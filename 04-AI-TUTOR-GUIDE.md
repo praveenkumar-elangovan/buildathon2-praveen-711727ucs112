@@ -20,7 +20,7 @@
 
 1. Open the **main** folder `buildathon2-name-regno` in Antigravity (**File → Open Folder**, not a folder inside it). Click **Trust** if asked.
 2. Open the **Agent** panel: **`Ctrl+L`** (Mac: `Cmd+L`), and start a **new conversation**.
-3. Say **hi**. It checks your kit first (`check_setup.py`), then tells you what to do next.
+3. Say **hi**. It asks your language (English, Tanglish…), checks your fork and your kit (`check_setup.py`), then tells you what to do next.
 
 It asks before it runs a command: read what it will run, then accept. Autocomplete stays **off**: you type your own code.
 
