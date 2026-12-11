@@ -77,7 +77,7 @@ Type anything, for example `hi` (or `Start my setup`):
 hi
 ```
 
-Your tutor first **checks your kit** (it runs `check_setup.py`), then guides you through what's missing, **one step at a time**:
+Your tutor first asks which **language** you like (English, Tanglish…). Then it **checks your kit** (your fork first, then `check_setup.py`) and guides you through what's missing, **one step at a time**:
 
 - [ ] Your fork has the right name
 - [ ] Install Python 3.12
@@ -88,7 +88,9 @@ Your tutor first **checks your kit** (it runs `check_setup.py`), then guides you
 - [ ] `check_setup.py` says **ALL GOOD**
 - [ ] Fill in the **Before form** (link in your class group)
 
-It shows you each command and what it does. **You type it** and tell it what happened. If you get stuck, it fixes it with you.
+It shows you each command and what it does. **You type it** and tell it what happened. New to all this? It can offer to **do the setup for you**, explaining each step.
+
+When you see **ALL GOOD**, it tells you what's next. Before your day: nothing! **No homework**, just come on your day.
 
 Coming back later? Open a new chat and say **hi** again: it checks and carries on from where you stopped.
 
